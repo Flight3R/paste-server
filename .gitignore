@@ -1,0 +1,5 @@
+src/__pycache__
+src/env
+src/storage
+paste_server_secrets.yaml
+version

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paste-server-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: paste-server
+  template:
+    metadata:
+      labels:
+        app: paste-server
+    spec:
+      containers:
+        - name: paste-server-container
+          image: 192.168.0.2:5000/paste_server_image:1.0.1
+          env:
+            - name: APP_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: paste-server-secret
+                  key: APP_KEY
+          volumeMounts:
+            - mountPath: /paste_server/storage
+              name: paste-server-pv-storage
+      volumes:
+        - name: paste-server-pv-storage
+          persistentVolumeClaim:
+            claimName: paste-server-pvc
