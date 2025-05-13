@@ -8,7 +8,7 @@ import logging
 import sys
 sys.path.append('apptools/src') 
 from apptools.src.logger import log, logger
-from apptools.src.secrets import load_secret, generate_download_token_file, get_filename_from_download_token_file, is_download_token_generated_for_file, get_generated_token, get_tokens_for_files_dict, save_token_to_file, is_directory_empty, is_file_present
+from apptools.src.secrets import *
 
 
 if __name__ == '__main__':
@@ -16,9 +16,8 @@ if __name__ == '__main__':
 
 
 app = Flask(__name__)
-app.secret_key = load_secret('APP_KEY')
-
 log(logger.info, 'Server started')
+
 
 STORAGE_DIR = 'storage'
 CONTENT_DIR = 'storage/content'

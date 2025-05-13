@@ -1,7 +1,7 @@
-FROM python:3.8-slim
+FROM python:3.12
 
-WORKDIR /paste_server
-COPY src /paste_server
+WORKDIR /server
+COPY docker-build-src /server
 
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
