@@ -4,6 +4,7 @@ build:
 	cp -aL src/* docker-build-src/
 	docker build -t paste_server_image:$(shell ./increment_version.sh) .
 	rm -rf docker-build-src
+
 tag:
 	docker tag paste_server_image:$(shell cat version) 192.168.0.2:5000/paste_server_image:$(shell cat version)
 
