@@ -1,14 +1,13 @@
 services:
   paste-server:
-    image: python:3.12
-    working_dir: /server
-    command: >
-      sh -c "pip install --no-cache-dir -r requirements.txt &&
-      gunicorn -w 2 -b 0.0.0.0:8000 wsgi:app"
+    container_name: paste_server
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: paste_server:local
     ports:
       - "30008:8000"
     volumes:
-      - ./src:/server:Z
       - /repositories/apptools:/repositories/apptools:z
       - /persistent_volumes/paste_server/storage:/server/storage:Z
     restart: unless-stopped
