@@ -6,9 +6,9 @@ import json
 from datetime import datetime, timedelta
 import logging
 import sys
-sys.path.append('apptools/src') 
-from apptools.src.logger import log, logger
-from apptools.src.secrets import *
+
+from apptools.logger import *
+from apptools.secrets import *
 
 
 if __name__ == '__main__':

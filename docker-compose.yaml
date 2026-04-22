@@ -1,13 +1,11 @@
 services:
-  paste-server:
+  paste_server:
     container_name: paste_server
     build:
       context: .
-      dockerfile: Dockerfile
     image: paste_server:local
     ports:
       - "30008:8000"
     volumes:
-      - /repositories/apptools:/repositories/apptools:z
       - /persistent_volumes/paste_server/storage:/server/storage:Z
     restart: unless-stopped
