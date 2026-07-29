@@ -1,10 +1,9 @@
 services:
-  paste_server:
-    container_name: paste_server
+  paste-server:
     build:
       context: .
-    image: paste_server:local
+    image: paste-server:local
     ports:
       - "30008:8000"
     volumes:
-      - /mnt/persistent_volumes/paste_server/storage:/server/storage:Z
+      - /mnt/persistent-volumes/paste-server/storage:/server/storage:Z
