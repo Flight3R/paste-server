@@ -1,5 +1,5 @@
 services:
-  paste-server:
+  app:
     build:
       context: .
     image: paste-server:local
